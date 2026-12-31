@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src blob:; media-src blob:; img-src 'self' blob: data:; connect-src https://api.github.com; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>게임 관리 · 수치</title>
+<link rel="stylesheet" href="css/site.css">
+<link rel="stylesheet" href="css/story.css">
+<link rel="stylesheet" href="css/layout.css">
+<script type="module" src="js/app.js"></script>
+</head>
+<body>
+<section id="login" hidden>
+  <div class="brand"><i></i>게임 관리</div>
+  <h1>GitHub 연결</h1>
+  <p>이 기기에서 표와 스토리를 읽고 수정할 수 있도록 접근 키를 넣으세요.</p>
+  <label for="key">저장소 접근 키</label>
+  <div class="line">
+    <input type="password" id="key" autocomplete="off" placeholder="github_pat_" spellcheck="false">
+    <button class="primary" id="enter">연결</button>
+  </div>
+  <small>키는 이 브라우저에만 보관합니다.</small>
+  <hr>
+  <a id="newkey" href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noreferrer">새 접근 키 만들기 ↗</a>
+  <ol>
+    <li>이름, 기한(90일), 권한은 채워져 있어요. 기한은 바꿔도 돼요.</li>
+    <li>Repository access에서 Only select repositories를 누르고 <b id="repo"></b> 하나만 고르세요.</li>
+    <li>Generate token을 누르고 복사한 키를 위에 붙여넣으세요.</li>
+  </ol>
+</section>
+<header hidden>
+  <div class="brand"><i></i>게임 관리</div><nav></nav>
+  <span id="total"></span>
+  <button id="refresh">새로 읽기</button>
+  <button class="primary" id="save">게임에 반영</button>
+  <button id="forget">키 지우기</button>
+</header>
+<main hidden>
+  <aside><input type="search" placeholder="표 찾기" aria-label="표 찾기"><div id="list"></div></aside>
+  <section id="editor">
+    <div class="line toolbar">
+      <h1 id="title"></h1>
+      <button id="add">＋ 줄 추가</button><button id="copy">베끼기</button>
+      <button id="remove">줄 빼기</button><button id="undo">되돌리기</button>
+    </div>
+    <div id="grid"></div>
+    <footer><span id="position"></span><span id="state"></span></footer>
+  </section>
+</main>
+<section id="story" hidden>
+  <aside id="stages"></aside>
+  <section id="writer">
+    <div id="node-menu"></div>
+    <div id="story-tools"></div>
+    <div id="lines"></div>
+    <footer id="story-state"></footer>
+  </section>
+  <section id="preview"></section>
+</section>
+<section id="layout" hidden>
+  <aside id="scene-list"></aside>
+  <section id="workspace">
+    <div id="layout-tools"></div>
+    <div id="board"></div>
+    <footer id="layout-state"></footer>
+  </section>
+  <section id="properties"></section>
+</section>
+<dialog><h2></h2><div id="details"></div><div class="line actions">
+<button id="cancel">취소</button><button class="primary" id="accept"></button>
+</div></dialog>
+<output role="status" hidden></output>
+</body>
+</html>
